@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seleção de 2 imóveis em Santos</title>
+<meta property="og:title" content="Seleção de 2 imóveis em Santos">
+<meta property="og:description" content="Por bairro: Embaré, Ponta da Praia.">
+<meta property="og:image" content="https://rodolpho-seidenberg.github.io/selecao/ja89jhxcjm/fotos/1-1.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../_lib/leaflet/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#f3f5f7;font-size:15px;line-height:1.45}
+main,header.topo,footer{max-width:760px;margin:0 auto}
+header.topo{padding:22px 16px 10px}
+header.topo small{text-transform:uppercase;letter-spacing:.14em;color:#0a84c6;font-weight:700;font-size:12px}
+header.topo h1{margin:2px 0;font-size:24px;line-height:1.2;color:#1d3557}
+header.topo p{margin:0;color:#616e7c;font-size:14px}
+.geral{background:#fff;margin:8px 0 18px;padding:12px;border-radius:14px}
+.mapa{height:260px;border-radius:10px;border:1px solid #d9dee3;margin-top:12px;z-index:0}
+.mapa.grande{height:420px;margin-top:0}
+.leg{font-size:12.5px;color:#616e7c;margin:6px 2px 4px}
+.leg i{display:inline-block;width:18px;height:5px;border-radius:3px;background:#0a84c6;opacity:.6;vertical-align:middle}
+.indice h3{margin:12px 2px 4px;font-size:14px;color:#1d3557}
+.linha{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #edf0f3;color:inherit;text-decoration:none}
+.linha .bol,.num{width:26px;height:26px;border-radius:50%;background:#1d3557;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.linha .d{flex:1;font-size:14px}.linha .d em{display:block;font-style:normal;color:#0a84c6;font-size:12.5px}
+.linha .p{font-weight:700;white-space:nowrap}
+.titbairro{margin:22px 16px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#0a84c6}
+.imovel{background:#fff;border-radius:14px;overflow:hidden;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:10px}
+.carrossel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;background:#e4e7eb;-webkit-overflow-scrolling:touch}
+.carrossel img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center}
+@media(min-width:700px){.carrossel img{flex-basis:78%}}
+.dica{font-size:12px;color:#7b8794;padding:5px 14px 0}
+.corpo{padding:12px 14px 16px}
+.cab{display:flex;gap:10px;align-items:flex-start}.cab .num{margin-top:3px}
+.bairro{text-transform:uppercase;letter-spacing:.1em;color:#0a84c6;font-weight:700;font-size:12px}
+.imovel h2{margin:1px 0;font-size:17px;line-height:1.3;color:#1d3557}
+.end{color:#616e7c;font-size:13px}
+.preco{font-size:23px;font-weight:800;color:#1d3557;margin:10px 0 8px}.preco small{font-size:12px;font-weight:600;color:#7b8794;text-transform:uppercase;letter-spacing:.08em}
+.ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.ficha div{background:#f5f7fa;border-radius:8px;padding:6px 10px}
+.ficha span{display:block;font-size:11px;color:#7b8794;text-transform:uppercase;letter-spacing:.05em}.ficha b{font-size:15px;color:#1d3557}
+.carac{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.carac span{background:#e6f2f9;color:#0b5f8c;border-radius:12px;padding:2px 10px;font-size:12.5px}
+details{margin-top:10px}summary{cursor:pointer;color:#0a84c6;font-weight:600}details p{white-space:pre-line;color:#3e4c59;font-size:14px}
+.dist{margin:8px 0 0;font-size:14px}.dist b{color:#c0392b}
+.botao{display:block;text-align:center;margin-top:12px;background:#1d3557;color:#fff;text-decoration:none;border-radius:10px;padding:12px;font-weight:700}
+.botao.zap{background:#1f9d55;margin:14px auto 0;max-width:420px}
+footer{padding:10px 16px 40px;text-align:center;color:#52606d;font-size:14px}
+footer .fonte{font-size:11.5px;color:#7b8794;margin-top:16px}
+.pino{background:none;border:none}
+.pino div{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1d3557;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.pino b{transform:rotate(45deg);color:#fff;font-size:12.5px}
+.rotulo{background:#fff;border:1.5px solid #c0392b;color:#c0392b;font-weight:800;border-radius:12px;padding:2px 9px;font-size:13px;box-shadow:none}
+.rotulo:before{display:none}
+</style>
+</head>
+<body>
+<header class="topo">
+  <small>Seleção de imóveis</small>
+  <h1>2 imóveis em Santos, por bairro</h1>
+  <p>07 de dezembro de 2026 · Rodolpho Seidenberg</p>
+</header>
+<main>
+  <section class="geral">
+    <div class="mapa grande" id="mapa-geral"></div>
+    <p class="leg"><i></i> avenida da praia · toque num número para ver o imóvel</p>
+    <nav class="indice"><h3>Embaré</h3><a class="linha" href="#imovel-1"><span class="bol">1</span><span class="d">3 dorm. · 1 suíte · 1 vaga · 111,8 m²<em>1,1 km da praia</em></span><span class="p">R$ 750.000</span></a><h3>Ponta da Praia</h3><a class="linha" href="#imovel-2"><span class="bol">2</span><span class="d">3 dorm. · 1 suíte · 2 vagas · 103 m²<em>750 m da praia</em></span><span class="p">R$ 1.170.000</span></a></nav>
+  </section>
+  <section class="grupo"><h2 class="titbairro">Embaré</h2>
+<article class="imovel" id="imovel-1">
+  <div class="carrossel"><img src="fotos/1-1.jpg" alt="Foto 1 do imóvel 1" ><img src="fotos/1-2.jpg" alt="Foto 2 do imóvel 1" loading="lazy"><img src="fotos/1-3.jpg" alt="Foto 3 do imóvel 1" loading="lazy"><img src="fotos/1-4.jpg" alt="Foto 4 do imóvel 1" loading="lazy"><img src="fotos/1-5.jpg" alt="Foto 5 do imóvel 1" loading="lazy"><img src="fotos/1-6.jpg" alt="Foto 6 do imóvel 1" loading="lazy"><img src="fotos/1-7.jpg" alt="Foto 7 do imóvel 1" loading="lazy"><img src="fotos/1-8.jpg" alt="Foto 8 do imóvel 1" loading="lazy"><img src="fotos/1-9.jpg" alt="Foto 9 do imóvel 1" loading="lazy"><img src="fotos/1-10.jpg" alt="Foto 10 do imóvel 1" loading="lazy"><img src="fotos/1-11.jpg" alt="Foto 11 do imóvel 1" loading="lazy"><img src="fotos/1-12.jpg" alt="Foto 12 do imóvel 1" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">1</span><div><div class="bairro">Embaré</div><h2>Apartamento à venda com 3 quartos, sendo 1 suíte, em Embaré, Santos, SP</h2><div class="end">Rua Oswaldo Cochrane · Embaré · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 750.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>111,8 m²</b></div><div><span>Área total</span><b>161,32 m²</b></div><div><span>Dormitórios</span><b>3</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>3</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.400</b></div><div><span>IPTU</span><b>R$ 286</b></div></div>
+    <div class="carac"><span>Aceita Pet</span><span>Armário embutido</span><span>Closet</span><span>Dependência de empregados</span><span>Garagem</span><span>Ar-Condicionado</span><span>Churrasqueira</span><span>Elevador</span><span>Gás Encanado</span><span>Portaria</span><span>Salão de Festas</span></div>
+    <details><summary>Ler a descrição</summary><p>Excelente oportunidade no bairro Embaré! Amplo apartamento com 3 dormitórios (sendo 1 suíte), dependência completa, 3 banheiros, sala espaçosa e cozinha funcional. O condomínio oferece gás encanado, churrasqueira, salão de festas e portaria para sua segurança e lazer. Localização privilegiada com fácil acesso às principais vias da cidade e cercada por uma infraestrutura completa de comércios e serviços, incluindo supermercados, padarias, farmácias, escolas, bancos e igreja. Ideal para quem busca conforto, praticidade e qualidade de vida em uma das regiões mais desejadas. Agende sua visita com um executivo da Lopes Conceito!</p></details>
+    <div class="mapa" id="mapa-1" data-n="1"></div><p class="dist"><b>1,1 km</b> em linha reta até a Av. Bartolomeu de Gusmão, a avenida da praia. Localização aproximada, conforme o anúncio.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO192767/apartamento-a-venda-3-quartos-embare-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article></section><section class="grupo"><h2 class="titbairro">Ponta da Praia</h2>
+<article class="imovel" id="imovel-2">
+  <div class="carrossel"><img src="fotos/2-1.jpg" alt="Foto 1 do imóvel 2" ><img src="fotos/2-2.jpg" alt="Foto 2 do imóvel 2" loading="lazy"><img src="fotos/2-3.jpg" alt="Foto 3 do imóvel 2" loading="lazy"><img src="fotos/2-4.jpg" alt="Foto 4 do imóvel 2" loading="lazy"><img src="fotos/2-5.jpg" alt="Foto 5 do imóvel 2" loading="lazy"><img src="fotos/2-6.jpg" alt="Foto 6 do imóvel 2" loading="lazy"><img src="fotos/2-7.jpg" alt="Foto 7 do imóvel 2" loading="lazy"><img src="fotos/2-8.jpg" alt="Foto 8 do imóvel 2" loading="lazy"><img src="fotos/2-9.jpg" alt="Foto 9 do imóvel 2" loading="lazy"><img src="fotos/2-10.jpg" alt="Foto 10 do imóvel 2" loading="lazy"><img src="fotos/2-11.jpg" alt="Foto 11 do imóvel 2" loading="lazy"><img src="fotos/2-12.jpg" alt="Foto 12 do imóvel 2" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">2</span><div><div class="bairro">Ponta da Praia</div><h2>Apartamento à venda com 3 quartos, sendo 1 suíte, em Ponta da Praia, Santos, SP</h2><div class="end">Rua Dona Amélia Leuchtenberg · Ponta da Praia · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 1.170.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>103 m²</b></div><div><span>Área total</span><b>175 m²</b></div><div><span>Dormitórios</span><b>3</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>4</b></div><div><span>Vagas</span><b>2</b></div><div><span>Condomínio</span><b>R$ 1.100</b></div><div><span>IPTU</span><b>R$ 470</b></div></div>
+    <div class="carac"><span>Armário embutido</span><span>Garagem</span><span>Academia de ginástica</span><span>Ar-Condicionado</span><span>Área verde</span><span>Brinquedoteca</span><span>Churrasqueira</span><span>Cozinha Mobiliada</span><span>Elevador</span><span>Lavabo</span><span>Piscina adulto descoberta</span><span>Piscina infantil descoberta</span><span>Playground</span><span>Portaria</span><span>Quadra poliesportiva</span><span>Salão de Festas</span><span>Salão de festas infantil</span><span>Salão de jogos</span></div>
+    <details><summary>Ler a descrição</summary><p>Apartamento em andar alto, com vista privilegiada e lazer completo. Para quem procura conforto, espaço e uma vista bonita para chamar de sua, este apartamento reúne tudo isso em uma planta muito agradável. São 3 dormitórios, sendo 1 suíte, ambientes bem distribuídos e uma varanda gourmet com churrasqueira, perfeita para receber amigos e aproveitar bons momentos em casa. O apartamento em andar alto, proporcionando uma vista aberta e agradável, além de mais privacidade. O condomínio oferece lazer completo, com estrutura para toda a família, e o imóvel conta ainda com duas vagas de garagem. Um apartamento completo, em um condomínio que entrega praticidade, lazer e qualidade de vida. Agende sua visita com um executivo da Lopes Conceito.</p></details>
+    <div class="mapa" id="mapa-2" data-n="2"></div><p class="dist"><b>750 m</b> em linha reta até a Av. Rei Pelé, a avenida da praia. Localização aproximada, conforme o anúncio.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1213385/apartamento-a-venda-3-quartos-ponta-da-praia-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article></section>
+</main>
+<footer>
+  <b>Rodolpho Seidenberg</b> · CRECI 258487-F<br>(11) 99219-1813
+  <a class="botao zap" href="https://wa.me/5511992191813" target="_blank" rel="noopener">Falar com o corretor no WhatsApp</a>
+  <p class="fonte">Dados, fotos e localização (aproximada) dos anúncios. Mapas © OpenStreetMap. Distâncias em linha reta.</p>
+</footer>
+<script src="../_lib/leaflet/leaflet.js"></script>
+<script src="../_lib/orla-santos.js"></script>
+<script>window.IMOVEIS=[{"n":1,"lat":-23.968095,"lon":-46.311123,"orla":{"lat":-23.97623,"lon":-46.317708,"texto":"1,1 km até a praia"}},{"n":2,"lat":-23.980669,"lon":-46.296993,"orla":{"lat":-23.987133,"lon":-46.294816,"texto":"750 m até a praia"}}];</script>
+<script>
+(function(){
+  var OSM='https://tile.openstreetmap.org/{z}/{x}/{y}.png', ATR='&copy; OpenStreetMap';
+  var toque=window.matchMedia('(pointer:coarse)').matches;
+  function base(id,extra){
+    var m=L.map(id,Object.assign({scrollWheelZoom:false,dragging:!toque,tap:false,zoomControl:true},extra||{}));
+    m.attributionControl.setPrefix(false);
+    L.tileLayer(OSM,{maxZoom:19,attribution:ATR}).addTo(m);
+    (window.ORLA||[]).forEach(function(v){L.polyline(v,{color:'#0a84c6',weight:6,opacity:.55,interactive:false}).addTo(m)});
+    return m;
+  }
+  function pino(n){return L.divIcon({className:'pino',html:'<div><b>'+n+'</b></div>',iconSize:[28,28],iconAnchor:[14,30]})}
+  var com=IMOVEIS.filter(function(i){return i.lat!=null});
+  if(com.length){
+    var g=base('mapa-geral'); var pts=[];
+    com.forEach(function(i){pts.push([i.lat,i.lon]);
+      L.marker([i.lat,i.lon],{icon:pino(i.n)}).addTo(g).on('click',function(){document.getElementById('imovel-'+i.n).scrollIntoView({behavior:'smooth'})});});
+    if(pts.length==1){var o=com[0].orla; if(o)pts.push([o.lat,o.lon]);}
+    g.fitBounds(pts,{padding:[30,30],maxZoom:16});
+  } else document.getElementById('mapa-geral').style.display='none';
+  function mini(el){
+    var i=IMOVEIS.filter(function(x){return x.n==el.dataset.n})[0]; if(!i)return;
+    var m=base(el.id); L.marker([i.lat,i.lon],{icon:pino(i.n)}).addTo(m);
+    if(i.orla){
+      L.polyline([[i.lat,i.lon],[i.orla.lat,i.orla.lon]],{color:'#c0392b',weight:3,dashArray:'7 6'}).addTo(m)
+        .bindTooltip(i.orla.texto,{permanent:true,direction:'center',className:'rotulo'});
+      L.circleMarker([i.orla.lat,i.orla.lon],{radius:5,color:'#c0392b',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(m);
+      m.fitBounds([[i.lat,i.lon],[i.orla.lat,i.orla.lon]],{padding:[45,45],maxZoom:17});
+    } else m.setView([i.lat,i.lon],16);
+  }
+  var els=[].slice.call(document.querySelectorAll('.mapa[data-n]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);mini(e.target)}})},{rootMargin:'300px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(mini);
+})();
+</script>
+</body>
+</html>
