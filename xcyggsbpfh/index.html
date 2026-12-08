@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seleção de 10 imóveis em Santos</title>
+<meta property="og:title" content="Seleção de 10 imóveis em Santos">
+<meta property="og:description" content="Por bairro: Aparecida, Boqueirão, Embaré, Gonzaga.">
+<meta property="og:image" content="https://rodolpho-seidenberg.github.io/selecao/xcyggsbpfh/fotos/1-1.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../_lib/leaflet/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2933;background:#f3f5f7;font-size:15px;line-height:1.45}
+main,header.topo,footer{max-width:760px;margin:0 auto}
+header.topo{padding:22px 16px 10px}
+header.topo small{text-transform:uppercase;letter-spacing:.14em;color:#0a84c6;font-weight:700;font-size:12px}
+header.topo h1{margin:2px 0;font-size:24px;line-height:1.2;color:#1d3557}
+header.topo p{margin:0;color:#616e7c;font-size:14px}
+.geral{background:#fff;margin:8px 0 18px;padding:12px;border-radius:14px}
+.mapa{height:260px;border-radius:10px;border:1px solid #d9dee3;margin-top:12px;z-index:0}
+.mapa.grande{height:420px;margin-top:0}
+.leg{font-size:12.5px;color:#616e7c;margin:6px 2px 4px}
+.leg i{display:inline-block;width:18px;height:5px;border-radius:3px;background:#0a84c6;opacity:.6;vertical-align:middle}
+.indice h3{margin:12px 2px 4px;font-size:14px;color:#1d3557}
+.linha{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #edf0f3;color:inherit;text-decoration:none}
+.linha .bol,.num{width:26px;height:26px;border-radius:50%;background:#1d3557;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.linha .d{flex:1;font-size:14px}.linha .d em{display:block;font-style:normal;color:#0a84c6;font-size:12.5px}
+.linha .p{font-weight:700;white-space:nowrap}
+.titbairro{margin:22px 16px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#0a84c6}
+.imovel{background:#fff;border-radius:14px;overflow:hidden;margin:0 0 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:10px}
+.carrossel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;background:#e4e7eb;-webkit-overflow-scrolling:touch}
+.carrossel img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center}
+@media(min-width:700px){.carrossel img{flex-basis:78%}}
+.dica{font-size:12px;color:#7b8794;padding:5px 14px 0}
+.corpo{padding:12px 14px 16px}
+.cab{display:flex;gap:10px;align-items:flex-start}.cab .num{margin-top:3px}
+.bairro{text-transform:uppercase;letter-spacing:.1em;color:#0a84c6;font-weight:700;font-size:12px}
+.imovel h2{margin:1px 0;font-size:17px;line-height:1.3;color:#1d3557}
+.end{color:#616e7c;font-size:13px}
+.preco{font-size:23px;font-weight:800;color:#1d3557;margin:10px 0 8px}.preco small{font-size:12px;font-weight:600;color:#7b8794;text-transform:uppercase;letter-spacing:.08em}
+.ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.ficha div{background:#f5f7fa;border-radius:8px;padding:6px 10px}
+.ficha span{display:block;font-size:11px;color:#7b8794;text-transform:uppercase;letter-spacing:.05em}.ficha b{font-size:15px;color:#1d3557}
+.carac{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.carac span{background:#e6f2f9;color:#0b5f8c;border-radius:12px;padding:2px 10px;font-size:12.5px}
+details{margin-top:10px}summary{cursor:pointer;color:#0a84c6;font-weight:600}details p{white-space:pre-line;color:#3e4c59;font-size:14px}
+.dist{margin:8px 0 0;font-size:14px}.dist b{color:#c0392b}
+.botao{display:block;text-align:center;margin-top:12px;background:#1d3557;color:#fff;text-decoration:none;border-radius:10px;padding:12px;font-weight:700}
+.botao.zap{background:#1f9d55;margin:14px auto 0;max-width:420px}
+footer{padding:10px 16px 40px;text-align:center;color:#52606d;font-size:14px}
+footer .fonte{font-size:11.5px;color:#7b8794;margin-top:16px}
+.pino{background:none;border:none}
+.pino div{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1d3557;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.pino b{transform:rotate(45deg);color:#fff;font-size:12.5px}
+.rotulo{background:#fff;border:1.5px solid #c0392b;color:#c0392b;font-weight:800;border-radius:12px;padding:2px 9px;font-size:13px;box-shadow:none}
+.rotulo:before{display:none}
+</style>
+</head>
+<body>
+<header class="topo">
+  <small>Seleção de imóveis</small>
+  <h1>10 imóveis em Santos, por bairro</h1>
+  <p>07 de dezembro de 2026 · Rodolpho Seidenberg</p>
+</header>
+<main>
+  <section class="geral">
+    <div class="mapa grande" id="mapa-geral"></div>
+    <p class="leg"><i></i> avenida da praia · toque num número para ver o imóvel</p>
+    <nav class="indice"><h3>Aparecida</h3><a class="linha" href="#imovel-1"><span class="bol">1</span><span class="d">3 dorm. · 1 suíte · 1 vaga · 102 m²<em>130 m da praia</em></span><span class="p">R$ 780.000</span></a><h3>Boqueirão</h3><a class="linha" href="#imovel-2"><span class="bol">2</span><span class="d">2 dorm. · 1 vaga · 90 m²<em>200 m da praia</em></span><span class="p">R$ 650.000</span></a><a class="linha" href="#imovel-3"><span class="bol">3</span><span class="d">2 dorm. · 1 suíte · 1 vaga · 134,89 m²<em>460 m da praia</em></span><span class="p">R$ 695.000</span></a><a class="linha" href="#imovel-4"><span class="bol">4</span><span class="d">3 dorm. · 1 suíte · 1 vaga · 100 m²<em>830 m da praia</em></span><span class="p">R$ 750.000</span></a><a class="linha" href="#imovel-5"><span class="bol">5</span><span class="d">2 dorm. · 1 vaga · 86 m²<em>120 m da praia</em></span><span class="p">R$ 848.000</span></a><h3>Embaré</h3><a class="linha" href="#imovel-6"><span class="bol">6</span><span class="d">3 dorm. · 1 suíte · 1 vaga · 100,26 m²<em>1,3 km da praia</em></span><span class="p">R$ 725.000</span></a><a class="linha" href="#imovel-7"><span class="bol">7</span><span class="d">3 dorm. · 1 suíte · 1 vaga · 111,8 m²<em>900 m da praia</em></span><span class="p">R$ 750.000</span></a><h3>Gonzaga</h3><a class="linha" href="#imovel-8"><span class="bol">8</span><span class="d">2 dorm. · 1 vaga · 97 m²<em>370 m da praia</em></span><span class="p">R$ 720.000</span></a><a class="linha" href="#imovel-9"><span class="bol">9</span><span class="d">2 dorm. · 1 suíte · 1 vaga · 82,34 m²<em>320 m da praia</em></span><span class="p">R$ 730.000</span></a><a class="linha" href="#imovel-10"><span class="bol">10</span><span class="d">3 dorm. · 1 vaga · 104 m²<em>60 m da praia</em></span><span class="p">R$ 750.000</span></a></nav>
+  </section>
+  <section class="grupo"><h2 class="titbairro">Aparecida</h2>
+<article class="imovel" id="imovel-1">
+  <div class="carrossel"><img src="fotos/1-1.jpg" alt="Foto 1 do imóvel 1" ><img src="fotos/1-2.jpg" alt="Foto 2 do imóvel 1" loading="lazy"><img src="fotos/1-3.jpg" alt="Foto 3 do imóvel 1" loading="lazy"><img src="fotos/1-4.jpg" alt="Foto 4 do imóvel 1" loading="lazy"><img src="fotos/1-5.jpg" alt="Foto 5 do imóvel 1" loading="lazy"><img src="fotos/1-6.jpg" alt="Foto 6 do imóvel 1" loading="lazy"><img src="fotos/1-7.jpg" alt="Foto 7 do imóvel 1" loading="lazy"><img src="fotos/1-8.jpg" alt="Foto 8 do imóvel 1" loading="lazy"><img src="fotos/1-9.jpg" alt="Foto 9 do imóvel 1" loading="lazy"><img src="fotos/1-10.jpg" alt="Foto 10 do imóvel 1" loading="lazy"><img src="fotos/1-11.jpg" alt="Foto 11 do imóvel 1" loading="lazy"><img src="fotos/1-12.jpg" alt="Foto 12 do imóvel 1" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">1</span><div><div class="bairro">Aparecida</div><h2>Apartamento à venda com 3 quartos, sendo 1 suíte, em Aparecida, Santos, SP</h2><div class="end">Rua Lélia · Aparecida · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 780.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>102 m²</b></div><div><span>Área total</span><b>102 m²</b></div><div><span>Dormitórios</span><b>3</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>3</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.202</b></div><div><span>IPTU</span><b>R$ 320</b></div></div>
+    <div class="carac"><span>Armário embutido</span><span>Churrasqueira</span><span>Cozinha Mobiliada</span><span>Elevador</span><span>Portaria</span><span>Salão de Festas</span></div>
+    <details><summary>Ler a descrição</summary><p>São 3 dormitórios, sendo 1 suíte, sala ampla para 2 ambientes, varanda integrada e cozinha planejada em conceito aberto, trazendo mais integração e modernidade ao dia a dia. O imóvel conta ainda com banheiro social, área de serviço com banheiro de apoio e excelente distribuição dos ambientes. Localizado em uma rua tranquila, próximo ao Praiamar Shopping, cercado por conveniências, restaurantes e toda a estrutura que a região oferece. O condomínio oferece portaria 24 horas, 2 elevadores, vaga de garagem e salão de festas. Uma excelente oportunidade para morar bem em uma das regiões mais desejadas de Santos. Agende sua visita.</p></details>
+    <div class="mapa" id="mapa-1" data-n="1"></div><p class="dist"><b>130 m</b> em linha reta até a Av. Bartolomeu de Gusmão, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1187971/conforto-localizacao-e-praticidade-a-poucos-passos-da-praia-3-dormitorios-na-quadra-da-praia" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article></section><section class="grupo"><h2 class="titbairro">Boqueirão</h2>
+<article class="imovel" id="imovel-2">
+  <div class="carrossel"><img src="fotos/2-1.jpg" alt="Foto 1 do imóvel 2" ><img src="fotos/2-2.jpg" alt="Foto 2 do imóvel 2" loading="lazy"><img src="fotos/2-3.jpg" alt="Foto 3 do imóvel 2" loading="lazy"><img src="fotos/2-4.jpg" alt="Foto 4 do imóvel 2" loading="lazy"><img src="fotos/2-5.jpg" alt="Foto 5 do imóvel 2" loading="lazy"><img src="fotos/2-6.jpg" alt="Foto 6 do imóvel 2" loading="lazy"><img src="fotos/2-7.jpg" alt="Foto 7 do imóvel 2" loading="lazy"><img src="fotos/2-8.jpg" alt="Foto 8 do imóvel 2" loading="lazy"><img src="fotos/2-9.jpg" alt="Foto 9 do imóvel 2" loading="lazy"><img src="fotos/2-10.jpg" alt="Foto 10 do imóvel 2" loading="lazy"><img src="fotos/2-11.jpg" alt="Foto 11 do imóvel 2" loading="lazy"><img src="fotos/2-12.jpg" alt="Foto 12 do imóvel 2" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">2</span><div><div class="bairro">Boqueirão</div><h2>Apartamento à venda com 2 quartos em Boqueirão, Santos, SP</h2><div class="end">Rua Governador Pedro de Toledo · Boqueirão · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 650.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>90 m²</b></div><div><span>Área total</span><b>90 m²</b></div><div><span>Dormitórios</span><b>2</b></div><div><span>Banheiros</span><b>2</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.000</b></div><div><span>IPTU</span><b>R$ 247</b></div></div>
+    <div class="carac"><span>Garagem</span><span>Elevador</span><span>Portaria</span><span>Salão de Festas</span></div>
+    <details><summary>Ler a descrição</summary><p>Apartamento em localização privilegiada e a duas quadras da praia do Boqueirão. São 2 dormitórios grandes e um deles com varanda, sala para 02 ambientes, todos tendo vista livre com iluminação natural, cozinha arejada e ampla, 01 banheiro social e de serviço, 01 ótima área de serviço e uma vaga de garagem. Os ambientes contam com armários de excelente qualidade e conservados, ar condicionado em um dos dormitórios e ventilador de teto no 2º dormitório e na sala. Prédio oferece salão de festas, portaria e elevador. Morar ou investir nessa região valorizada é uma oportunidade e também conforto por tudo que há no entorno. Visite com um executivo Lopes Conceito.</p></details>
+    <div class="mapa" id="mapa-2" data-n="2"></div><p class="dist"><b>200 m</b> em linha reta até a Av. Vicente de Carvalho, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1214943/apartamento-a-venda-2-quartos-boqueirao-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article>
+<article class="imovel" id="imovel-3">
+  <div class="carrossel"><img src="fotos/3-1.jpg" alt="Foto 1 do imóvel 3" ><img src="fotos/3-2.jpg" alt="Foto 2 do imóvel 3" loading="lazy"><img src="fotos/3-3.jpg" alt="Foto 3 do imóvel 3" loading="lazy"><img src="fotos/3-4.jpg" alt="Foto 4 do imóvel 3" loading="lazy"><img src="fotos/3-5.jpg" alt="Foto 5 do imóvel 3" loading="lazy"><img src="fotos/3-6.jpg" alt="Foto 6 do imóvel 3" loading="lazy"><img src="fotos/3-7.jpg" alt="Foto 7 do imóvel 3" loading="lazy"><img src="fotos/3-8.jpg" alt="Foto 8 do imóvel 3" loading="lazy"><img src="fotos/3-9.jpg" alt="Foto 9 do imóvel 3" loading="lazy"><img src="fotos/3-10.jpg" alt="Foto 10 do imóvel 3" loading="lazy"><img src="fotos/3-11.jpg" alt="Foto 11 do imóvel 3" loading="lazy"><img src="fotos/3-12.jpg" alt="Foto 12 do imóvel 3" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">3</span><div><div class="bairro">Boqueirão</div><h2>Apartamento à venda com 2 quartos, sendo 1 suíte, em Boqueirão, Santos, SP</h2><div class="end">Rua Oswaldo Cruz · Boqueirão · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 695.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>134,89 m²</b></div><div><span>Área total</span><b>162,96 m²</b></div><div><span>Dormitórios</span><b>2</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>3</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.090</b></div><div><span>IPTU</span><b>R$ 245</b></div></div>
+    <div class="carac"><span>Dependência de empregados</span><span>Elevador</span><span>Portaria</span><span>Salão de Festas</span></div>
+    <details><summary>Ler a descrição</summary><p>Amplo apartamento com 2 dormitórios, sendo 1 suíte, sala ampla, uma vaga de carro demarcada e mais dependência de empregada revertida no terceiro dormitório, sala ampla para 3 ambientes, cozinha espaçosa com armários, área de serviço, 3 banheiros e 1 vaga demarcada e escriturada. Próximo as principais avenidas da região, avenidas Conselheiro Nébias e Siqueira Campos. Condomínio próximo de faculdades, escolas, supermercados, farmácias, hospitais, centros médicos, restaurantes, padarias e comércio em geral. Condomínio com portaria 24 horas, bicicletário e elevador. Muito bem localizado, próximo a principal avenida Conselheiro Nébias e no entorno, faculdades, escolas, supermercados, farmácias, bancos, feiras, hospitais, restaurantes e padarias. Fica 450 metros da praia. Agende sua visita com um de nossos executivos da Lopes Conceito.</p></details>
+    <div class="mapa" id="mapa-3" data-n="3"></div><p class="dist"><b>460 m</b> em linha reta até a Av. Vicente de Carvalho, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO719372/apartamento-a-venda-2-quartos-boqueirao-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article>
+<article class="imovel" id="imovel-4">
+  <div class="carrossel"><img src="fotos/4-1.jpg" alt="Foto 1 do imóvel 4" ><img src="fotos/4-2.jpg" alt="Foto 2 do imóvel 4" loading="lazy"><img src="fotos/4-3.jpg" alt="Foto 3 do imóvel 4" loading="lazy"><img src="fotos/4-4.jpg" alt="Foto 4 do imóvel 4" loading="lazy"><img src="fotos/4-5.jpg" alt="Foto 5 do imóvel 4" loading="lazy"><img src="fotos/4-6.jpg" alt="Foto 6 do imóvel 4" loading="lazy"><img src="fotos/4-7.jpg" alt="Foto 7 do imóvel 4" loading="lazy"><img src="fotos/4-8.jpg" alt="Foto 8 do imóvel 4" loading="lazy"><img src="fotos/4-9.jpg" alt="Foto 9 do imóvel 4" loading="lazy"><img src="fotos/4-10.jpg" alt="Foto 10 do imóvel 4" loading="lazy"><img src="fotos/4-11.jpg" alt="Foto 11 do imóvel 4" loading="lazy"><img src="fotos/4-12.jpg" alt="Foto 12 do imóvel 4" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">4</span><div><div class="bairro">Boqueirão</div><h2>Apartamento à venda com 3 quartos, sendo 1 suíte, em Boqueirão, Santos, SP</h2><div class="end">Avenida Conselheiro Nébias · Boqueirão · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 750.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>100 m²</b></div><div><span>Área total</span><b>100 m²</b></div><div><span>Dormitórios</span><b>3</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>2</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.200</b></div><div><span>IPTU</span><b>R$ 275</b></div></div>
+    <div class="carac"><span>Armário embutido</span><span>Garagem</span><span>Cozinha Mobiliada</span><span>Elevador</span><span>Portaria</span></div>
+    <details><summary>Ler a descrição</summary><p>Apartamento com 3 dormitórios, sendo 1 suíte, 2 banheiros, todo reformado, com parte hidráulica e elétrica renovadas, ar-condicionado na sala e dormitórios, sala ampla e bem iluminada e ótima cozinha, vista livre e excelente ventilação natural. Localização privilegiada no Boqueirão, próximo ao Super Centro, mercados, farmácias, restaurantes e comércios em geral. Prédio com ótima estrutura e fácil acesso às principais vias da região.</p></details>
+    <div class="mapa" id="mapa-4" data-n="4"></div><p class="dist"><b>830 m</b> em linha reta até a Av. Vicente de Carvalho, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1188358/3-dormitorios-sendo-uma-suite-no-boqueirao" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article>
+<article class="imovel" id="imovel-5">
+  <div class="carrossel"><img src="fotos/5-1.jpg" alt="Foto 1 do imóvel 5" ><img src="fotos/5-2.jpg" alt="Foto 2 do imóvel 5" loading="lazy"><img src="fotos/5-3.jpg" alt="Foto 3 do imóvel 5" loading="lazy"><img src="fotos/5-4.jpg" alt="Foto 4 do imóvel 5" loading="lazy"><img src="fotos/5-5.jpg" alt="Foto 5 do imóvel 5" loading="lazy"><img src="fotos/5-6.jpg" alt="Foto 6 do imóvel 5" loading="lazy"><img src="fotos/5-7.jpg" alt="Foto 7 do imóvel 5" loading="lazy"><img src="fotos/5-8.jpg" alt="Foto 8 do imóvel 5" loading="lazy"><img src="fotos/5-9.jpg" alt="Foto 9 do imóvel 5" loading="lazy"><img src="fotos/5-10.jpg" alt="Foto 10 do imóvel 5" loading="lazy"><img src="fotos/5-11.jpg" alt="Foto 11 do imóvel 5" loading="lazy"><img src="fotos/5-12.jpg" alt="Foto 12 do imóvel 5" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">5</span><div><div class="bairro">Boqueirão</div><h2>Apartamento à venda com 2 quartos em Boqueirão, Santos, SP</h2><div class="end">Rua Oswaldo Cruz · Boqueirão · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 848.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>86 m²</b></div><div><span>Área total</span><b>123,66 m²</b></div><div><span>Dormitórios</span><b>2</b></div><div><span>Banheiros</span><b>2</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.018</b></div><div><span>IPTU</span><b>R$ 272</b></div></div>
+    <div class="carac"><span>Banheira/Hidromassagem</span><span>Garagem</span><span>Piscina</span><span>Academia de ginástica</span><span>Churrasqueira</span><span>Elevador</span><span>Piscina adulto descoberta</span><span>Playground</span><span>Portaria</span><span>Salão de Festas</span></div>
+    <details><summary>Ler a descrição</summary><p>Apartamento com 2 dormitórios na quadra da praia do Boqueirão Conta com sala ampla para dois ambientes, cozinha espaçosa, área de serviço, banheiro de serviço, banheiro social com banheira. Vaga de garagem demarcada no térreo. Prédio com portaria 24 horas. Lazer completo na cobertura com piscina, playground, salão de festas e sauna. Localizado a apenas alguns passos da praia. Agende sua visita com um executivo Lopes Conceito.</p></details>
+    <div class="mapa" id="mapa-5" data-n="5"></div><p class="dist"><b>120 m</b> em linha reta até a Av. Bartolomeu de Gusmão, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1206760/apartamento-a-venda-2-quartos-boqueirao-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article></section><section class="grupo"><h2 class="titbairro">Embaré</h2>
+<article class="imovel" id="imovel-6">
+  <div class="carrossel"><img src="fotos/6-1.jpg" alt="Foto 1 do imóvel 6" ><img src="fotos/6-2.jpg" alt="Foto 2 do imóvel 6" loading="lazy"><img src="fotos/6-3.jpg" alt="Foto 3 do imóvel 6" loading="lazy"><img src="fotos/6-4.jpg" alt="Foto 4 do imóvel 6" loading="lazy"><img src="fotos/6-5.jpg" alt="Foto 5 do imóvel 6" loading="lazy"><img src="fotos/6-6.jpg" alt="Foto 6 do imóvel 6" loading="lazy"><img src="fotos/6-7.jpg" alt="Foto 7 do imóvel 6" loading="lazy"><img src="fotos/6-8.jpg" alt="Foto 8 do imóvel 6" loading="lazy"><img src="fotos/6-9.jpg" alt="Foto 9 do imóvel 6" loading="lazy"><img src="fotos/6-10.jpg" alt="Foto 10 do imóvel 6" loading="lazy"><img src="fotos/6-11.jpg" alt="Foto 11 do imóvel 6" loading="lazy"><img src="fotos/6-12.jpg" alt="Foto 12 do imóvel 6" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">6</span><div><div class="bairro">Embaré</div><h2>Apartamento à venda com 3 quartos, sendo 1 suíte, em Boqueirão, Santos, SP</h2><div class="end">Rua Torres Homem · Embaré · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 725.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>100,26 m²</b></div><div><span>Área total</span><b>158,13 m²</b></div><div><span>Dormitórios</span><b>3</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>2</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.040</b></div><div><span>IPTU</span><b>R$ 345</b></div></div>
+    <div class="carac"><span>Armário embutido</span><span>Garagem</span><span>Ar-Condicionado</span><span>Área verde</span><span>Elevador</span><span>Gás Encanado</span><span>Portaria</span><span>Salão de Festas</span></div>
+    <details><summary>Ler a descrição</summary><p>Com 100 m² muito bem distribuídos, este apartamento oferece conforto, amplitude e praticidade em todos os ambientes. São 3 dormitórios, sendo 1 suíte, sala ampla, 3 banheiros e 1 vaga de garagem demarcada. O imóvel possui ambientes claros, espaçosos e funcionais, proporcionando uma ótima experiência para o dia a dia. O condomínio conta com portaria 24 horas e está localizado em uma região estratégica de Santos, próximo a comércios, escolas, supermercados e diversos serviços, garantindo praticidade e facilidade na rotina. Uma excelente opção para quem busca um apartamento reformado, bem distribuído e pronto para morar. Agende agora uma visita com um executivo da Lopes Conceito!</p></details>
+    <div class="mapa" id="mapa-6" data-n="6"></div><p class="dist"><b>1,3 km</b> em linha reta até a Av. Bartolomeu de Gusmão, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1211679/apartamento-a-venda-3-quartos-boqueirao-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article>
+<article class="imovel" id="imovel-7">
+  <div class="carrossel"><img src="fotos/7-1.jpg" alt="Foto 1 do imóvel 7" ><img src="fotos/7-2.jpg" alt="Foto 2 do imóvel 7" loading="lazy"><img src="fotos/7-3.jpg" alt="Foto 3 do imóvel 7" loading="lazy"><img src="fotos/7-4.jpg" alt="Foto 4 do imóvel 7" loading="lazy"><img src="fotos/7-5.jpg" alt="Foto 5 do imóvel 7" loading="lazy"><img src="fotos/7-6.jpg" alt="Foto 6 do imóvel 7" loading="lazy"><img src="fotos/7-7.jpg" alt="Foto 7 do imóvel 7" loading="lazy"><img src="fotos/7-8.jpg" alt="Foto 8 do imóvel 7" loading="lazy"><img src="fotos/7-9.jpg" alt="Foto 9 do imóvel 7" loading="lazy"><img src="fotos/7-10.jpg" alt="Foto 10 do imóvel 7" loading="lazy"><img src="fotos/7-11.jpg" alt="Foto 11 do imóvel 7" loading="lazy"><img src="fotos/7-12.jpg" alt="Foto 12 do imóvel 7" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">7</span><div><div class="bairro">Embaré</div><h2>Apartamento à venda com 3 quartos, sendo 1 suíte, em Embaré, Santos, SP</h2><div class="end">Rua Oswaldo Cochrane · Embaré · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 750.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>111,8 m²</b></div><div><span>Área total</span><b>161,32 m²</b></div><div><span>Dormitórios</span><b>3</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>3</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.400</b></div><div><span>IPTU</span><b>R$ 286</b></div></div>
+    <div class="carac"><span>Aceita Pet</span><span>Armário embutido</span><span>Closet</span><span>Dependência de empregados</span><span>Garagem</span><span>Ar-Condicionado</span><span>Churrasqueira</span><span>Elevador</span><span>Gás Encanado</span><span>Portaria</span><span>Salão de Festas</span></div>
+    <details><summary>Ler a descrição</summary><p>Excelente oportunidade no bairro Embaré! Amplo apartamento com 3 dormitórios (sendo 1 suíte), dependência completa, 3 banheiros, sala espaçosa e cozinha funcional. O condomínio oferece gás encanado, churrasqueira, salão de festas e portaria para sua segurança e lazer. Localização privilegiada com fácil acesso às principais vias da cidade e cercada por uma infraestrutura completa de comércios e serviços, incluindo supermercados, padarias, farmácias, escolas, bancos e igreja. Ideal para quem busca conforto, praticidade e qualidade de vida em uma das regiões mais desejadas. Agende sua visita com um executivo da Lopes Conceito!</p></details>
+    <div class="mapa" id="mapa-7" data-n="7"></div><p class="dist"><b>900 m</b> em linha reta até a Av. Bartolomeu de Gusmão, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO192767/apartamento-a-venda-3-quartos-embare-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article></section><section class="grupo"><h2 class="titbairro">Gonzaga</h2>
+<article class="imovel" id="imovel-8">
+  <div class="carrossel"><img src="fotos/8-1.jpg" alt="Foto 1 do imóvel 8" ><img src="fotos/8-2.jpg" alt="Foto 2 do imóvel 8" loading="lazy"><img src="fotos/8-3.jpg" alt="Foto 3 do imóvel 8" loading="lazy"><img src="fotos/8-4.jpg" alt="Foto 4 do imóvel 8" loading="lazy"><img src="fotos/8-5.jpg" alt="Foto 5 do imóvel 8" loading="lazy"><img src="fotos/8-6.jpg" alt="Foto 6 do imóvel 8" loading="lazy"><img src="fotos/8-7.jpg" alt="Foto 7 do imóvel 8" loading="lazy"><img src="fotos/8-8.jpg" alt="Foto 8 do imóvel 8" loading="lazy"><img src="fotos/8-9.jpg" alt="Foto 9 do imóvel 8" loading="lazy"><img src="fotos/8-10.jpg" alt="Foto 10 do imóvel 8" loading="lazy"><img src="fotos/8-11.jpg" alt="Foto 11 do imóvel 8" loading="lazy"><img src="fotos/8-12.jpg" alt="Foto 12 do imóvel 8" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">8</span><div><div class="bairro">Gonzaga</div><h2>Apartamento à venda com 2 quartos em Gonzaga, Santos, SP</h2><div class="end">Avenida Ana Costa · Gonzaga · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 720.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>97 m²</b></div><div><span>Área total</span><b>97 m²</b></div><div><span>Dormitórios</span><b>2</b></div><div><span>Banheiros</span><b>2</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.150</b></div><div><span>IPTU</span><b>R$ 250</b></div></div>
+    <div class="carac"><span>Aceita Pet</span><span>Armário embutido</span><span>Dependência de empregados</span><span>Garagem</span><span>Ar-Condicionado</span><span>Cozinha Mobiliada</span><span>Elevador</span><span>Portaria</span></div>
+    <details><summary>Ler a descrição</summary><p>Apartamento localizado no Gonzaga apenas duas quadras da Praia, ao lado do Shopping e tudo que sua família precisa para ter momentos maravilhosos juntos. Possui 2 quartos amplos e bem arejado, ambos com armários e ar condocionado, sala espaçosa dois ambientes sendo um de jantar e estar, vista totalmente livre, entrada social e de serviço, banheiro social com box blindex e ventilação natural, cozinha com armários dos dois lados, área de serviço bem ventilada, dependência de serviço com suíte, podendo ser utilizado como terceiro dormitório, 1 vaga escriturada . Prédio com elevador e portaria 24 horas. Agende sua visita com um Consultor de vendas lopes conceito</p></details>
+    <div class="mapa" id="mapa-8" data-n="8"></div><p class="dist"><b>370 m</b> em linha reta até a Av. Presidente Wilson, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1229154/apartamento-a-venda-2-quartos-gonzaga-santos-sp-brasil" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article>
+<article class="imovel" id="imovel-9">
+  <div class="carrossel"><img src="fotos/9-1.jpg" alt="Foto 1 do imóvel 9" ><img src="fotos/9-2.jpg" alt="Foto 2 do imóvel 9" loading="lazy"><img src="fotos/9-3.jpg" alt="Foto 3 do imóvel 9" loading="lazy"><img src="fotos/9-4.jpg" alt="Foto 4 do imóvel 9" loading="lazy"><img src="fotos/9-5.jpg" alt="Foto 5 do imóvel 9" loading="lazy"><img src="fotos/9-6.jpg" alt="Foto 6 do imóvel 9" loading="lazy"><img src="fotos/9-7.jpg" alt="Foto 7 do imóvel 9" loading="lazy"><img src="fotos/9-8.jpg" alt="Foto 8 do imóvel 9" loading="lazy"><img src="fotos/9-9.jpg" alt="Foto 9 do imóvel 9" loading="lazy"><img src="fotos/9-10.jpg" alt="Foto 10 do imóvel 9" loading="lazy"><img src="fotos/9-11.jpg" alt="Foto 11 do imóvel 9" loading="lazy"><img src="fotos/9-12.jpg" alt="Foto 12 do imóvel 9" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">9</span><div><div class="bairro">Gonzaga</div><h2>Apartamento à venda com 2 quartos, sendo 1 suíte, em Gonzaga, Santos, SP</h2><div class="end">Avenida Marechal Deodoro · Gonzaga · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 730.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>82,34 m²</b></div><div><span>Área total</span><b>82,34 m²</b></div><div><span>Dormitórios</span><b>2</b></div><div><span>Suítes</span><b>1</b></div><div><span>Banheiros</span><b>2</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 950</b></div><div><span>IPTU</span><b>R$ 150</b></div></div>
+    <div class="carac"><span>Elevador</span><span>Portaria</span></div>
+    <details><summary>Ler a descrição</summary><p>Apartamento moderno e totalmente reformado, localizado em uma das regiões mais valorizadas de Santos, a poucos metros da praia e com fácil acesso a shoppings, comércios e serviços em geral. O imóvel conta com 2 dormitórios, sendo 1 suíte com closet, além de vista livre e pequena vista para o mar, proporcionando ótima iluminação natural e ventilação. A cozinha integrada à sala cria um ambiente amplo, funcional e contemporâneo, ideal para receber amigos e familiares. Possui lavanderia separada, garantindo maior organização no dia a dia. O apartamento dispõe de automação em todos os ambientes, oferecendo conforto, praticidade e tecnologia. O prédio conta com vaga de garagem coletiva com manobrista, agregando comodidade e segurança. Uma excelente opção para quem busca conforto, localização privilegiada e um imóvel pronto para morar em Santos. Agende uma visita com um executivo da Lopes Conceito.</p></details>
+    <div class="mapa" id="mapa-9" data-n="9"></div><p class="dist"><b>320 m</b> em linha reta até a Av. Presidente Wilson, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1156310/apartamento-reformado-com-automacao-vista-livre-e-proximo-a-praia-santos" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article>
+<article class="imovel" id="imovel-10">
+  <div class="carrossel"><img src="fotos/10-1.jpg" alt="Foto 1 do imóvel 10" ><img src="fotos/10-2.jpg" alt="Foto 2 do imóvel 10" loading="lazy"><img src="fotos/10-3.jpg" alt="Foto 3 do imóvel 10" loading="lazy"><img src="fotos/10-4.jpg" alt="Foto 4 do imóvel 10" loading="lazy"><img src="fotos/10-5.jpg" alt="Foto 5 do imóvel 10" loading="lazy"><img src="fotos/10-6.jpg" alt="Foto 6 do imóvel 10" loading="lazy"><img src="fotos/10-7.jpg" alt="Foto 7 do imóvel 10" loading="lazy"><img src="fotos/10-8.jpg" alt="Foto 8 do imóvel 10" loading="lazy"><img src="fotos/10-9.jpg" alt="Foto 9 do imóvel 10" loading="lazy"><img src="fotos/10-10.jpg" alt="Foto 10 do imóvel 10" loading="lazy"><img src="fotos/10-11.jpg" alt="Foto 11 do imóvel 10" loading="lazy"><img src="fotos/10-12.jpg" alt="Foto 12 do imóvel 10" loading="lazy"></div><div class="dica">12 fotos · deslize para o lado</div>
+  <div class="corpo">
+    <div class="cab"><span class="num">10</span><div><div class="bairro">Gonzaga</div><h2>Apartamento à venda com 3 quartos em Gonzaga, Santos, SP</h2><div class="end">Rua Jorge Tibiriçá · Gonzaga · Santos - SP</div></div></div>
+    <div class="preco"><small>Venda</small> R$ 750.000</div>
+    <div class="ficha"><div><span>Área útil</span><b>104 m²</b></div><div><span>Área total</span><b>126,4 m²</b></div><div><span>Dormitórios</span><b>3</b></div><div><span>Banheiros</span><b>2</b></div><div><span>Vagas</span><b>1</b></div><div><span>Condomínio</span><b>R$ 1.500</b></div><div><span>IPTU</span><b>R$ 212</b></div></div>
+    <div class="carac"><span>Armário embutido</span><span>Ar-Condicionado</span><span>Cozinha americana</span><span>Cozinha Mobiliada</span><span>Elevador</span><span>Gás Encanado</span><span>Portaria</span></div>
+    <details><summary>Ler a descrição</summary><p>Apartamento situado em uma rua tranquila no bairro do Gonzaga, com 3 dormitórios sendo uma suíte com armários planejados. Uma belíssima vista para o mar. Banheiro social amplo e com armários, sala apara dois ambientes todo reformado com piso em porcelanato. Cozinha com planejados e área de serviço com banheiro. Agende uma visita com um executivo da Lopes Conceito.</p></details>
+    <div class="mapa" id="mapa-10" data-n="10"></div><p class="dist"><b>60 m</b> em linha reta até a Av. Vicente de Carvalho, a avenida da praia.</p>
+    <a class="botao" href="https://www.lopesconceito.com.br/imovel/REO1112970/3-dormitorios-com-uma-suite" target="_blank" rel="noopener">Ver o anúncio completo</a>
+  </div>
+</article></section>
+</main>
+<footer>
+  <b>Rodolpho Seidenberg</b> · CRECI 258487-F<br>(11) 99219-1813
+  <a class="botao zap" href="https://wa.me/5511992191813" target="_blank" rel="noopener">Falar com o corretor no WhatsApp</a>
+  <p class="fonte">Dados e fotos dos anúncios; localização pelo cadastro da Lopes. Mapas © OpenStreetMap. Distâncias em linha reta.</p>
+</footer>
+<script src="../_lib/leaflet/leaflet.js"></script>
+<script src="../_lib/orla-santos.js"></script>
+<script>window.IMOVEIS=[{"n":1,"lat":-23.9791409,"lon":-46.3119871,"orla":{"lat":-23.979978761494895,"lon":-46.31294357420606,"texto":"130 m até a praia"}},{"n":2,"lat":-23.9701906,"lon":-46.3250801,"orla":{"lat":-23.971869220244542,"lon":-46.32586257697673,"texto":"200 m até a praia"}},{"n":3,"lat":-23.968614,"lon":-46.3226529,"orla":{"lat":-23.972435303319443,"lon":-46.324371485083034,"texto":"460 m até a praia"}},{"n":4,"lat":-23.9646894,"lon":-46.3233509,"orla":{"lat":-23.971597,"lon":-46.326562,"texto":"830 m até a praia"}},{"n":5,"lat":-23.971508,"lon":-46.3236519,"orla":{"lat":-23.972522,"lon":-46.324126,"texto":"120 m até a praia"}},{"n":6,"lat":-23.9641966,"lon":-46.3151574,"orla":{"lat":-23.973597,"lon":-46.322056,"texto":"1,3 km até a praia"}},{"n":7,"lat":-23.969841,"lon":-46.3122038,"orla":{"lat":-23.97623,"lon":-46.317708,"texto":"900 m até a praia"}},{"n":8,"lat":-23.9660229,"lon":-46.333145,"orla":{"lat":-23.969212745731404,"lon":-46.334219721991104,"texto":"370 m até a praia"}},{"n":9,"lat":-23.9663532,"lon":-46.3336849,"orla":{"lat":-23.969154915997148,"lon":-46.33444122721266,"texto":"320 m até a praia"}},{"n":10,"lat":-23.9696946,"lon":-46.3307225,"orla":{"lat":-23.97017751726779,"lon":-46.330885725605825,"texto":"60 m até a praia"}}];</script>
+<script>
+(function(){
+  var OSM='https://tile.openstreetmap.org/{z}/{x}/{y}.png', ATR='&copy; OpenStreetMap';
+  var toque=window.matchMedia('(pointer:coarse)').matches;
+  function base(id,extra){
+    var m=L.map(id,Object.assign({scrollWheelZoom:false,dragging:!toque,tap:false,zoomControl:true},extra||{}));
+    m.attributionControl.setPrefix(false);
+    L.tileLayer(OSM,{maxZoom:19,attribution:ATR}).addTo(m);
+    (window.ORLA||[]).forEach(function(v){L.polyline(v,{color:'#0a84c6',weight:6,opacity:.55,interactive:false}).addTo(m)});
+    return m;
+  }
+  function pino(n){return L.divIcon({className:'pino',html:'<div><b>'+n+'</b></div>',iconSize:[28,28],iconAnchor:[14,30]})}
+  var com=IMOVEIS.filter(function(i){return i.lat!=null});
+  if(com.length){
+    var g=base('mapa-geral'); var pts=[];
+    com.forEach(function(i){pts.push([i.lat,i.lon]);
+      L.marker([i.lat,i.lon],{icon:pino(i.n)}).addTo(g).on('click',function(){document.getElementById('imovel-'+i.n).scrollIntoView({behavior:'smooth'})});});
+    if(pts.length==1){var o=com[0].orla; if(o)pts.push([o.lat,o.lon]);}
+    g.fitBounds(pts,{padding:[30,30],maxZoom:16});
+  } else document.getElementById('mapa-geral').style.display='none';
+  function mini(el){
+    var i=IMOVEIS.filter(function(x){return x.n==el.dataset.n})[0]; if(!i)return;
+    var m=base(el.id); L.marker([i.lat,i.lon],{icon:pino(i.n)}).addTo(m);
+    if(i.orla){
+      L.polyline([[i.lat,i.lon],[i.orla.lat,i.orla.lon]],{color:'#c0392b',weight:3,dashArray:'7 6'}).addTo(m)
+        .bindTooltip(i.orla.texto,{permanent:true,direction:'center',className:'rotulo'});
+      L.circleMarker([i.orla.lat,i.orla.lon],{radius:5,color:'#c0392b',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(m);
+      m.fitBounds([[i.lat,i.lon],[i.orla.lat,i.orla.lon]],{padding:[45,45],maxZoom:17});
+    } else m.setView([i.lat,i.lon],16);
+  }
+  var els=[].slice.call(document.querySelectorAll('.mapa[data-n]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);mini(e.target)}})},{rootMargin:'300px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(mini);
+})();
+</script>
+</body>
+</html>
